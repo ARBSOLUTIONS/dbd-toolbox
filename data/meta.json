@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-11-25T19:55:36.204Z",
-  "durationSeconds": 7,
-  "patch": "10.3.0",
+  "fetchedAt": "2026-12-02T04:24:38.231Z",
+  "durationSeconds": 8,
+  "patch": "10.3.1",
   "announcements": [
     {
       "name": "Terrifier",
@@ -15,7 +15,7 @@
     "survivors": 55,
     "items": 38,
     "addons": 954,
-    "offerings": 102
+    "offerings": 103
   },
   "sources": [
     {

@@ -186,7 +186,7 @@
     "name": "Best Gift Ever",
     "role": "survivor",
     "character": "Sienna Shaw",
-    "description": "Best Gift Ever starts the Trial with 4/5/6 Tokens:\nThe first time you drop an Item of each type, spend 1 Token to cause the dropped to be consumed by The Entity and benefit from an effect based on the Item:\n• Flashlights: stunning the Killer causes them to be blinded for 2 seconds.\n• Fog Vials: fast-vaulting causes your Scratch Marks to disappear +50% faster for 5 seconds.\n• Keys: you can rummage each Chest once.\n• Maps: you see auras that last for a duration for +1 second longer.\n• Med-Kits: healing a Survivor causes you to gain healing progress at 25% speed.\n• Toolboxes: you see auras of the 3 closest Generators.",
+    "description": "Best Gift Ever starts the Trial with 4/5/6 Tokens:\nThe first time you drop an Item of each type, spend 1 Token to cause the dropped item to be consumed by The Entity, and benefit from an effect based on the Item for the remainder of the Trial:\n• Flashlights: Pallet-stunning the Killer also causes them to be blinded for 2 seconds.\n• Fog Vials: fast-vaulting causes your Scratch Marks to disappear +50% faster for 5 seconds.\n• Keys: you can rummage each Chest+1 additional time.\n• Maps: you see any auras that last for a duration, for +1 second longer.\n• Med-Kits: healing a Survivor causes you to gain healing progress at 25% speed.\n• Toolboxes: you see auras of the 3 Generators that are closest together.",
     "quote": "\"If a demon enters this world in the flesh, a counterpoint must be appointed to stop it from becoming too powerful. \" — Jonathan Shaw",
     "icon": {
       "local": "/icons/perks/T_UI_iconsPerks_BestGiftEver.png",

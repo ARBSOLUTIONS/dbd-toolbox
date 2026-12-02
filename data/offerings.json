@@ -1305,6 +1305,21 @@
     "role": "both"
   },
   {
+    "id": "hartshorne-rewards-tote",
+    "name": "Hartshorne Rewards Tote",
+    "rarity": "rare",
+    "description": "Calls upon The Entity for the following effect:\n• Increases the chances to be sent to the Hartshorne Mall Map in the The Subdivisions Realm to 20%.",
+    "quote": "\"I must have spent hundreds there. I don't remember getting a single reward. \"",
+    "icon": {
+      "local": "/icons/offerings/T_UI_iconsFavors_HartshorneRewardsTote.png",
+      "remote": "https://deadbydaylight.wiki.gg/images/thumb/T_UI_iconsFavors_HartshorneRewardsTote.png/96px-T_UI_iconsFavors_HartshorneRewardsTote.png"
+    },
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Hartshorne_Rewards_Tote",
+    "category": "Realm Selection",
+    "subcategory": "The Subdivisions",
+    "role": "both"
+  },
+  {
     "id": "ichorous-loam",
     "name": "Ichorous Loam",
     "rarity": "rare",
