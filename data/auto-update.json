@@ -1,8 +1,9 @@
 {
-  "lastCheck": "2026-12-02T04:24:29.734Z",
+  "lastCheck": "2026-12-04T05:54:53.702Z",
   "lastResult": {
-    "action": "refresh",
-    "why": "follow-up 24h after an update"
+    "action": "none",
+    "why": "still on patch 10.3.1",
+    "livePatch": "10.3.1"
   },
   "announcements": [
     {
