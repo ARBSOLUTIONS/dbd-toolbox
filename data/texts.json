@@ -136,14 +136,14 @@
   "sourceHash": "1c9883f56658247f"
  },
  "killer:celestial-witness": {
-  "summary": "You see the Obsession when they are far away. If they are close, someone farther away takes over as Obsession.",
+  "summary": "Periodically you see the Obsession if they are far away. If they are close, the farthest Survivor takes the role.",
   "facts": [
-   "The check runs every 30 seconds.",
-   "If the Obsession is at a distance of 40 metres from you, they show to you for 2/2.5/3 seconds.",
-   "If not, the Survivor farthest from you takes over as the Obsession."
+   "The check happens every 30 seconds.",
+   "When the Obsession stands 40 metres off, they are revealed to you for 2/2.5/3 seconds.",
+   "If not, the Survivor farthest from you becomes the Obsession."
   ],
-  "tip": "Use the reveals to find the Obsession for an early chase.",
-  "sourceHash": "47dee94958492e21"
+  "tip": "Use the reveal to start an early chase on the Obsession.",
+  "sourceHash": "bc13cc0142451117"
  },
  "killer:corrupt-intervention": {
   "summary": "The three generators farthest from you are blocked at the start, which gives you time for the first down.",
@@ -195,15 +195,15 @@
   "sourceHash": "082c6d34a653c31e"
  },
  "killer:dark-arrogance": {
-  "summary": "You vault windows faster and recover faster from attacks, but stuns and blinds hurt you more.",
+  "summary": "You vault faster and recover quicker from hits, but you recover slower from stuns and stay blinded longer.",
   "facts": [
-   "You vault windows 15/20/25% faster.",
-   "You recover from basic attacks 10% faster.",
-   "You recover from pallet stuns 25% slower.",
-   "Blinds on you last 25% longer."
+   "Your vaulting speed rises by 15%.",
+   "Recovery after a successful basic attack is 13/14/15% faster.",
+   "Recovery from pallet stuns is 15% slower.",
+   "Blinds on you last 15% longer."
   ],
-  "tip": "Use it on Killers who are rarely stunned or blinded.",
-  "sourceHash": "d80ea70948ed6ad3"
+  "tip": "Best against Survivors who rarely stun or blind you.",
+  "sourceHash": "797988903fa89c80"
  },
  "killer:dark-devotion": {
   "summary": "When you hurt the Obsession, your Terror Radius moves to them and you become Undetectable.",
@@ -796,6 +796,16 @@
   "tip": "Use it to see which way a Survivor runs after a vault.",
   "sourceHash": "775ac11717069625"
  },
+ "killer:infectious-fright": {
+  "summary": "When a Survivor is downed, other Survivors inside your Terror Radius scream and show their location.",
+  "facts": [
+   "It triggers when any Survivor enters the Dying State.",
+   "Other Survivors inside your Terror Radius yell and reveal themselves for 4/5/6 seconds.",
+   "Survivors hiding in lockers are not affected."
+  ],
+  "tip": "Down a Survivor in a crowded area to expose the rest.",
+  "sourceHash": "e3b0c44298fc1c14"
+ },
  "killer:insidious": {
   "summary": "Standing still makes you Undetectable, and it stays for a few seconds after you move.",
   "facts": [
@@ -838,13 +848,13 @@
   "sourceHash": "3328eea9aaa9a1e8"
  },
  "killer:kill-spree": {
-  "summary": "Once all generators are done and every Survivor has reached the second hook stage, you can kill Survivors yourself.",
+  "summary": "Once every generator is done and each Survivor has reached the second hook stage, you may kill Survivors yourself.",
   "facts": [
-   "When all generators are completed and all Survivors are in the second hook stage, you can kill them by your own hand.",
-   "While you kill a Survivor and for 6/8/10 seconds after, the Exit Gate switches are blocked."
+   "It needs all generators completed and all Survivors on their second hook stage.",
+   "While you kill a Survivor, the Entity blocks the Exit Gate switches, and for 12/18/20 seconds afterwards."
   ],
-  "tip": "Spread your hooks evenly to set up the endgame.",
-  "sourceHash": "3c7348bb8e857980"
+  "tip": "Spread your hooks around so everyone reaches stage two together.",
+  "sourceHash": "ee8de6bbda625def"
  },
  "killer:knock-out": {
   "summary": "A Survivor who drops a pallet and runs off quickly is slowed for a moment.",
@@ -1132,14 +1142,14 @@
   "sourceHash": "167465c02bf7e983"
  },
  "killer:ravenous": {
-  "summary": "First hooks give you speed while carrying and faster hooking, and the fourth makes everyone Exposed.",
+  "summary": "Each first-time hook makes you faster while carrying and quicker at hooking. The fourth exposes everyone.",
   "facts": [
-   "You gain 1 Token for each Survivor you hook for the first time, up to 4 Tokens.",
-   "Each token gives you 4% Haste while you carry a Survivor and makes you hook 4% faster.",
-   "At 4 Tokens all Survivors scream and are Exposed for 80/85/90 seconds."
+   "Hooking a new Survivor for the first time earns 1 Token, with a cap of 4.",
+   "Every Token gives 4% Haste while carrying and makes you hook 4% faster.",
+   "At 4 Tokens, all Survivors scream and are Exposed for 60/65/70 seconds."
   ],
-  "tip": "Spread your hooks over all four Survivors to reach the Exposed effect.",
-  "sourceHash": "41bd26b2c0cec221"
+  "tip": "Hook all four Survivors once to trigger the Exposed effect.",
+  "sourceHash": "6afa16a09ae9abd6"
  },
  "killer:remember-me": {
   "summary": "Each time you hurt the Obsession, the Exit Gates take longer to open for everyone else.",
@@ -1205,14 +1215,15 @@
   "sourceHash": "685cece25dd701f5"
  },
  "killer:scourge-hook-monstrous-shrine": {
-  "summary": "The Basement hooks and some others become Scourge Hooks, and staying away from them speeds up regression.",
+  "summary": "Basement hooks and some extra hooks become Scourge Hooks. Staying away from a hooked Survivor makes generators regress faster.",
   "facts": [
    "At the start, the 4 Basement hooks and 4 other hooks become Scourge Hooks.",
-   "You see Scourge Hooks in white.",
-   "While you stay over 24 metres away from a Survivor on a Scourge Hook, generators regress at 150/175/200% of normal speed."
+   "You see their auras in white.",
+   "While you stand over 24 metres away from a hooked victim, generators regress at +200% of normal speed.",
+   "This lasts 20/25/30 seconds after that Survivor is unhooked."
   ],
-  "tip": "Leave the hook after you hook someone to get the regression bonus.",
-  "sourceHash": "25001431ee34bd05"
+  "tip": "Walk away from the hook after a hang to start the extra regression.",
+  "sourceHash": "33cd30ab39d49ac6"
  },
  "killer:scourge-hook-pain-resonance": {
   "summary": "The first Scourge hook on each Survivor makes the most advanced generator explode and lose progress.",
@@ -1538,13 +1549,13 @@
   "sourceHash": "9f187be889c57f61"
  },
  "killer:whispers": {
-  "summary": "You hear whispers when a Survivor is near you, and you move faster when none are.",
+  "summary": "The Entity whispers when a Survivor is near you, and you gain speed when nobody is.",
   "facts": [
-   "The Entity whispers to you whenever a Survivor is 28/26/24 metres or closer.",
-   "With nobody inside that 28/26/24 metre range, you get +5% Haste."
+   "You hear whispers whenever a Survivor is within 28/26/24 metres.",
+   "With no Survivor inside that range, you get +7% Haste."
   ],
-  "tip": "Use the whispers to find Survivors hiding around you.",
-  "sourceHash": "5638d22c728da461"
+  "tip": "Listen for whispers to find Survivors hiding close by.",
+  "sourceHash": "9e256dba1b8117d0"
  },
  "killer:zanshin-tactics": {
   "summary": "You see nearby pallets and windows, and a Survivor who drops a pallet shows up for you.",
@@ -1715,19 +1726,19 @@
   "sourceHash": "39fa72d006427bd6"
  },
  "survivor:best-gift-ever": {
-  "summary": "You give items to the Entity, and each item type you give unlocks its own bonus.",
+  "summary": "Dropping items feeds them to the Entity, and each item type you drop grants its own bonus.",
   "facts": [
-   "You start the match with 4/5/6 Tokens.",
-   "The first time you drop each item type, you spend 1 Token, the Entity takes the item and you get that item's bonus.",
-   "Flashlight bonus. A Killer you stun is blinded for 2 seconds.",
-   "Fog Vial bonus. After a fast vault, your Scratch Marks fade 50% faster for 5 seconds.",
-   "Key bonus. You can rummage through each chest once.",
-   "Map bonus. Auras you see stay +1 second longer.",
-   "Med-Kit bonus. When you heal a Survivor, you also heal yourself at 25% speed.",
-   "Toolbox bonus. You see the auras of the 3 nearest generators."
+   "You begin the Trial with 4/5/6 Tokens.",
+   "Dropping an item type for the first time costs 1 Token. The Entity consumes the item and you keep a bonus for the whole Trial.",
+   "Flashlight bonus. Stunning the Killer at a pallet also blinds them for 2 seconds.",
+   "Fog Vial bonus. A fast vault makes your Scratch Marks vanish 50% quicker for 5 seconds.",
+   "Key bonus. Each chest can be searched 1 extra time.",
+   "Map bonus. Timed auras stay visible 1 second longer.",
+   "Med-Kit bonus. Healing a teammate also gives you 25% of that healing speed for yourself.",
+   "Toolbox bonus. The 3 generators that sit closest together are outlined for you."
   ],
-  "tip": "Open chests early and drop spare items to collect several bonuses.",
-  "sourceHash": "40b407eafae4b857"
+  "tip": "Search chests early and drop spare items to collect several bonuses.",
+  "sourceHash": "35dbed95de191760"
  },
  "survivor:better-than-new": {
   "summary": "Teammates you heal do several actions faster until they are hit again.",
@@ -1969,15 +1980,15 @@
   "sourceHash": "094808febff18e4a"
  },
  "survivor:calm-spirit": {
-  "summary": "You stay quiet. Crows stay put, you never scream, and chests and totems make no noise.",
+  "summary": "You stay silent. Crows ignore you, you never scream, and chests and totems make no sound.",
   "facts": [
-   "Nearby crows only fly off when you almost touch them.",
-   "You never scream, whatever the cause.",
-   "Chests and totems make no noise when you use them.",
-   "You bless, cleanse and unlock 8/9/10% faster."
+   "Crows near you only flush when you get very close.",
+   "You never scream, for any reason.",
+   "Using chests and totems makes no noise.",
+   "Blessing, cleansing and unlocking go 23/24/25% faster."
   ],
-  "tip": "It counters Killers who use scream perks such as Infectious Fright.",
-  "sourceHash": "20fc3a796ffd95f7"
+  "tip": "It shuts down Killers who rely on screams, such as Infectious Fright.",
+  "sourceHash": "b362ea00a100823e"
  },
  "survivor:camaraderie": {
   "summary": "When you struggle on a hook and a teammate comes close, your struggle timer pauses.",
@@ -2126,16 +2137,17 @@
   "sourceHash": "67be7f19caaa09bb"
  },
  "survivor:dark-sense": {
-  "summary": "After a generator is done, the Killer coming close shows you the Killer, your teammates, and nearby pallets and windows.",
+  "summary": "Each finished generator charges it. When the Killer gets close, you briefly see the Killer, teammates, and nearby pallets and windows.",
   "facts": [
-   "It arms each time a generator is completed.",
-   "When the Killer comes within 24 metres of you, it triggers for 13/14/15 seconds.",
-   "You see the Killer and the other Survivors.",
-   "Windows and pallets up to 32 metres away show too.",
-   "It turns off after use until the next generator."
+   "You start with 1 Token and gain 1 more whenever a generator is completed.",
+   "You can store at most 5 Tokens.",
+   "When the Killer comes within 24 metres, it spends 1 Token and runs for 13/14/15 seconds.",
+   "During that time you see the Killer and the other Survivors.",
+   "Pallets and windows up to 32 metres away are outlined too.",
+   "Each use ends after it runs its course."
   ],
-  "tip": "Use the pallet and window auras to plan your escape route.",
-  "sourceHash": "d75fe1857d794185"
+  "tip": "Use the pallet and window auras to pick your escape route.",
+  "sourceHash": "f01cd90f345b0f12"
  },
  "survivor:dead-hard": {
   "summary": "After an unhook you can dash to get a split second of Endurance and take a hit.",
@@ -2375,15 +2387,15 @@
   "sourceHash": "75173c98c3d8ce26"
  },
  "survivor:five-moves-ahead": {
-  "summary": "In a chase or near the Killer, you see the nearest pallets and recover faster after you drop one.",
+  "summary": "While chased or inside the Terror Radius, you see nearby pallets and get moving sooner after dropping one.",
   "facts": [
-   "It is active while you are chased or inside the Terror Radius.",
-   "When you drop a pallet, you can move again 50% sooner.",
-   "The 5 nearest pallets show to you.",
-   "The cool-down is 40/35/30 seconds after you drop a pallet while it is active."
+   "It works during a chase or inside the Terror Radius.",
+   "Right after a pallet drop, your movement resumes 50% sooner.",
+   "The 5 pallets nearest to you are outlined.",
+   "Dropping a pallet starts a cool-down of 40/35/30 seconds."
   ],
-  "tip": "On a map you do not know well, use the pallet auras to plan your route.",
-  "sourceHash": "f428a1dabfb1f5bd"
+  "tip": "On unfamiliar maps, follow the pallet auras to plan your loops.",
+  "sourceHash": "16c2c9ddd8d2d3d6"
  },
  "survivor:fixated": {
   "summary": "You walk faster and see your own Scratch Marks, so you know how visible your trail is.",
@@ -2612,14 +2624,14 @@
   "sourceHash": "2de328539a1b0fbd"
  },
  "survivor:lend-a-hand": {
-  "summary": "After you cleanse or bless a totem, you can give a teammate you heal some charges for healing.",
+  "summary": "Cleansing or blessing a totem lets you gift a teammate lasting healing charges when you heal them.",
   "facts": [
-   "It activates after you cleanse or bless a totem.",
-   "While you heal a Survivor, press Active Ability 2 to hand them 2/3/4 healing charges that never run out.",
-   "You can do this once for each Survivor."
+   "Cleansing or blessing a totem switches it on.",
+   "While healing someone, use Activate Ability 2 to hand over 2/3/4 healing charges that stay for good.",
+   "You can do this once per Survivor."
   ],
-  "tip": "Give the charges to the teammate who will probably be chased next.",
-  "sourceHash": "a448115018b79ca8"
+  "tip": "Gift the charges to whoever is likely to be hunted next.",
+  "sourceHash": "6a34c11002f96624"
  },
  "survivor:light-footed": {
   "summary": "While healthy, your running footsteps make no sound, with a pause after each fast vault.",
@@ -2769,17 +2781,17 @@
   "sourceHash": "a86b8b588f76a1ec"
  },
  "survivor:off-the-record": {
-  "summary": "After an unhook, aura reading cannot find you and Endurance protects you for a while.",
+  "summary": "After an unhook you get Endurance and cannot be read by auras, until you do something noisy.",
   "facts": [
-   "It is active for 30/35/40 seconds after you are unhooked or unhook yourself.",
-   "Your aura cannot be revealed.",
-   "You make no Grunts of Pain while injured.",
-   "You leave no Scratch Marks.",
-   "You have Endurance. Any Conspicuous Action ends it early.",
-   "It ends and stops working for good when the Exit Gates get power."
+   "It triggers after you are unhooked or unhook yourself, for 30/35/40 seconds.",
+   "Your aura is hidden from the Killer.",
+   "Your pain grunts are silenced while injured.",
+   "You gain Endurance.",
+   "Any Conspicuous Action cancels the Endurance early.",
+   "Powering the Exit Gates switches it off, and it stays off for the rest of the Trial."
   ],
-  "tip": "Run away from the hook instead of working, because work ends it.",
-  "sourceHash": "28658b1e4b493f4d"
+  "tip": "Leave the hook area quietly rather than doing tasks, since those cancel Endurance.",
+  "sourceHash": "ffac7858efd76c7a"
  },
  "survivor:one-two-three-four": {
   "summary": "You perform for nearby teammates, and if you pass the skill checks, they get more skill checks afterwards.",
@@ -3145,13 +3157,13 @@
   "sourceHash": "7918408860b6ab75"
  },
  "survivor:slippery-meat": {
-  "summary": "Teammates unhook you much faster, and you get a little more speed after a rescue.",
+  "summary": "Teammates unhook you much faster, and the Haste after a rescue is a little stronger.",
   "facts": [
-   "Teammates take you off a hook 90/95/100% faster.",
-   "The Haste you get after an unhook is 5% stronger."
+   "Teammates free you from hooks 65/70/75% faster.",
+   "Haste from Unhook Protections is raised by 7%."
   ],
-  "tip": "Faster rescues give the Killer less time to hit the rescuer.",
-  "sourceHash": "6a476c089bcf6f19"
+  "tip": "Quicker rescues give the Killer less time to catch the rescuer.",
+  "sourceHash": "b442cf846ad2a585"
  },
  "survivor:small-game": {
   "summary": "You see totems close to you, so you can cleanse Hexes faster.",

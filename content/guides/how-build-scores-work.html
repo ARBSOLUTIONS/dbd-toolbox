@@ -1,0 +1,57 @@
+<!-- {"title":"How Dead by Daylight Build Scores Work (and What They Don't Tell You)","description":"How the DBD-Toolbox build score works: synergy, balance, conflict penalties and the NightLight community adjustment, and what a score can and cannot tell you.","summary":"A plain explanation of the 0-100 build score on this site: what each part measures, how the community adjustment works, and how to read the number sensibly.","role":"both","updated":"2026-12-08"} -->
+<p>Every build page on this site shows a score out of 100. It is easy to read that number as a verdict, so it helps to know exactly what produces it. The score is a mix of two things: a rules check that this site calculates from perk descriptions, and a small adjustment from real match results uploaded to NightLight. Neither part knows how well <em>you</em> play, which map you land on, or which killer you face. They describe how coherent a build is and how it has performed for other players, nothing more.</p>
+
+<h2>The two halves of the score</h2>
+<p>The final number is the rules part plus the community part, then capped so it never goes below 0 or above 100. The rules part runs from 0 to 100 on its own. The community part can only move it by between minus 10 and plus 10 points. That means the rules do most of the work, and the community numbers act as a correction when there is enough data to justify one.</p>
+<p>On each build page the section called "How this score is made" shows the exact breakdown, so you can see which part gave or removed points. If the community line is missing, no statistics were available for that build at the time, and the score is the rules part alone.</p>
+
+<h2>The rules part: synergy, balance and conflicts</h2>
+<p>The rules part is built from three pieces. Synergy and balance each contribute up to 50 points, and conflicts only ever subtract.</p>
+
+<h3>Synergy (up to 50)</h3>
+<p>Synergy rewards perks that work better together. It counts two things. First, a list of known strong pairs: each pair found in the build is worth 13 points. Second, shared purposes: when two or more perks serve the same job, such as slowing generators or revealing the other side, each shared purpose adds 4 points. The total is capped at 50.</p>
+<p>A good illustration is a killer build where [[Hex: Ruin]] and [[Pop Goes the Weasel]] both pressure generators. They share the purpose of slowing the game down, so the build earns a small shared-purpose bonus. If the site knows of a specific pairing that multiplies value, for example one perk that reveals a generator and another that punishes whoever is working on it, that pair earns the larger 13-point bonus. A build with four unrelated perks simply scores low on synergy and the page says so.</p>
+
+<h3>Balance (up to 50)</h3>
+<p>Balance starts at 50 and loses points when the build lacks basic needs. The needs differ by role.</p>
+<ul>
+<li><strong>Killers:</strong> no generator slowdown costs 20 points, and no information perk costs 10 points.</li>
+<li><strong>Survivors:</strong> no chase or second-chance perk costs 20 points, and nothing that helps the team (information, generator speed or saves) costs 10 points.</li>
+<li><strong>Any role:</strong> every empty perk slot costs 10 points.</li>
+</ul>
+<p>The reasoning is simple. A killer with no slowdown has to win every chase fast, because nothing else delays the generators. A survivor with no way to survive a mistake is down the first time they get caught. Balance does not say a build is strong, only that it does not have an obvious hole.</p>
+
+<h3>Conflicts (subtract)</h3>
+<p>Some combinations waste slots, and the score punishes them directly:</p>
+<ul>
+<li>The same perk twice, such as a licensed copy of a perk alongside its original: minus 15.</li>
+<li>Two perks that both cause the Exhaustion status effect, for example running [[Sprint Burst]] together with [[Lithe]]: minus 15, because you can only benefit from one at a time.</li>
+<li>Two or more hex perks without a safety net like [[Hex: Undying]] or [[Hex: Thrill of the Hunt]]: minus 6, because a single dull totem cleanse can remove several perks in one go.</li>
+</ul>
+
+<h2>The community part: NightLight statistics</h2>
+<p>NightLight is a community project where players upload their matches. This site imports those results and compares how often each perk in your build ends in a win against the average perk of the same role. Killers are measured by kill rate, survivors by escape rate.</p>
+<p>Each perk gets a strength value: the gap between its rate and the role average, multiplied by games divided by (games plus 300). That shrinking factor is the important part. A perk with 30 games and a wild result is pulled almost entirely back to average, while a perk with several thousand games keeps nearly its full difference. Perks with fewer than 100 games count as zero, since the data cannot tell luck from skill at that size.</p>
+<p>The build's community points are 0.6 times the sum of its perk strengths, limited to the range of minus 10 to plus 10. A build of four perks that each win about two points above average lands at roughly plus 5. A build full of average perks gets close to zero, which is the normal outcome.</p>
+
+<h2>What a score means</h2>
+<ul>
+<li><strong>A high score</strong> means the build has no gaping holes, uses perks that support each other, and its perks have not been losing more than average in uploaded matches.</li>
+<li><strong>A low score</strong> usually points to a specific, fixable issue, like a missing slowdown or an empty slot. Read the pros and cons list on the page before dismissing it.</li>
+<li><strong>A score close to another build's</strong> tells you almost nothing. Five points of difference is within the noise of the method.</li>
+</ul>
+
+<h2>What a score does not mean</h2>
+<p>Several things are invisible to it, and knowing them prevents bad decisions.</p>
+<ul>
+<li><strong>Your skill and your habits.</strong> A build that rewards looping around pallets scores the same whether you are great at loops or terrible at them.</li>
+<li><strong>The killer or map.</strong> Perks that need totems, lockers or large generator clusters behave differently depending on the matchup. The rules part looks at the perks, not the context.</li>
+<li><strong>Selection effects.</strong> Strong players tend to pick certain perks, so a perk can look good partly because of who uses it. We discuss this in the <a href="/guides/perk-tier-list-method/">perk tier list method</a> guide.</li>
+<li><strong>Newly changed perks.</strong> After a balance patch, older data describes a perk that no longer exists in the same form. Check the <a href="/patch/">patch page</a> before trusting community points.</li>
+<li><strong>Fun and teamwork.</strong> A coordinated group can make a low-scoring build work, and a score cannot read your voice chat.</li>
+</ul>
+
+<h2>How to use the score well</h2>
+<p>Treat the score as a checklist, not a ranking. Open a build, look at the breakdown, and ask which part cost points. If balance lost 20 because of missing information, you can swap one perk and see the number recover. That is more useful than chasing the highest number across the <a href="/builds/">build list</a>.</p>
+<p>When two builds look similar, pick the one whose perks you understand. A 75 you can play well beats a 90 you do not. If you are new, start with the <a href="/guides/beginner-killer-builds/">beginner killer builds</a> or <a href="/guides/beginner-survivor-builds/">beginner survivor builds</a> guides, then use the score to refine your choices rather than to make them for you.</p>
+<p>Finally, remember that the community adjustment moves with the data. A build can gain or lose a few points between updates without a single word of it changing, simply because the sample grew or the patch shifted what players do. That movement is information, but it is not a reason to rebuild your loadout every week.</p>
