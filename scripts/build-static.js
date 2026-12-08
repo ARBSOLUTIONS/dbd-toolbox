@@ -495,7 +495,9 @@ ${builds.length ? `<h2>${role === 'killer' ? `Builds for ${esc(c.name)}` : `Buil
 ${addons.length ? `<h2>${esc(power ?? 'Power')} add-ons (${addons.length})</h2><ul class="list addons">${addons.map((a) => `<li>${icon(a, 32)} <strong>${esc(a.name)}</strong> <span class="muted">${esc(a.rarity)}</span></li>`).join('')}</ul>` : ''}`;
     await write(
       `${folder}/${c.id}/index.html`,
-      page({ url: `/${folder}/${c.id}/`, title, description, body, crumbs: [{ name: `${roleLabel(role)}s`, url: `/${folder}/` }, { name: c.name, url: `/${folder}/${c.id}/` }] }),
+      // Survivors differ only by their three perks, which have their own pages;
+      // keep survivor pages for visitors but out of the index.
+      page({ url: `/${folder}/${c.id}/`, title, description, body, noindex: role === 'survivor', crumbs: [{ name: `${roleLabel(role)}s`, url: `/${folder}/` }, { name: c.name, url: `/${folder}/${c.id}/` }] }),
     );
   }
   await write(
@@ -533,6 +535,12 @@ ${c ? `<h3>NightLight numbers per perk</h3><p class="muted">${label} of each per
 }
 
 // ---------- 5. Build pages ----------
+// Only builds with a real written explanation go into the index: hand-picked
+// builds whose why + how-to-play text has at least INDEX_MIN_WORDS words.
+// Generated (auto) and NightLight "most played" builds use a shared template.
+const INDEX_MIN_WORDS = 40;
+const wordsOf = (t) => String(t ?? '').split(/\s+/).filter(Boolean).length;
+const indexableBuild = (b) => b.type !== 'auto' && b.type !== 'popular' && wordsOf(b.why) + wordsOf(b.howToPlay) >= INDEX_MIN_WORDS;
 const buildTitles = new Set();
 for (const b of allBuilds) {
   const perks = b.resolved.perks.filter(Boolean);
@@ -557,7 +565,7 @@ ${b.rating.pros.length || b.rating.cons.length ? `<h2>Rating details</h2><ul>${b
     `builds/${b.id}/index.html`,
     // Auto-generated builds change with every data refresh and share their
     // text template; keep them usable but out of the index and the sitemap.
-    page({ url: buildUrl(b), title, description, body, noindex: b.type === 'auto', crumbs: [{ name: 'Builds', url: '/builds/' }, { name: b.name, url: buildUrl(b) }] }),
+    page({ url: buildUrl(b), title, description, body, noindex: !indexableBuild(b), crumbs: [{ name: 'Builds', url: '/builds/' }, { name: b.name, url: buildUrl(b) }] }),
   );
 }
 {
@@ -802,7 +810,7 @@ for (const g of guides) {
       jsonLd: [article],
       crumbs: [{ name: 'Guides', url: '/guides/' }, { name: g.title, url: guideUrl(g) }],
       body: `<article class="guide"><h1>${esc(g.title)}</h1>
-<p class="muted">Guide · ${g.role === 'both' ? 'killers &amp; survivors' : `${esc(g.role)}s`} · updated ${esc(g.updated)} · checked against patch ${esc(meta.patch)} · about ${Math.max(1, Math.round(g.words / 230))} min read</p>
+<p class="muted">By ${SITE} editorial (independent fan project, Netherlands) · Guide · ${g.role === 'both' ? 'killers &amp; survivors' : `${esc(g.role)}s`} · updated ${esc(g.updated)} · checked against patch ${esc(meta.patch)} · about ${Math.max(1, Math.round(g.words / 230))} min read</p>
 ${g.html}</article>
 ${related.length ? `<h2>More guides</h2><ul class="combos">${related.map((x) => `<li><a href="${guideUrl(x)}">${esc(x.title)}</a> – ${esc(x.summary ?? x.description)}</li>`).join('')}</ul>` : ''}`,
     }),
@@ -871,6 +879,7 @@ await write(
     description: `${SITE} is a free Dead by Daylight fan tool. Sources, licence, privacy and disclaimer.`,
     body: `<h1>About ${SITE}</h1>
 <p>${SITE} helps Dead by Daylight players pick better loadouts. It combines hand-picked builds with an explanation for each one, original descriptions of all ${data.perks.length} perks, a perk tier list from community match data, patch analysis, written <a href="/guides/">guides</a>, and an interactive build maker that rates any combination you make.</p>
+<p class="muted">Last reviewed ${esc(lastmod)} · patch ${esc(meta.patch)}</p>
 <h2>Who makes it</h2><p>${SITE} is an independent fan project, maintained by one developer in the Netherlands since 2026. It is not a wiki mirror: perk texts, build explanations and guides are written for this site, and the numbers on top of them (synergy scores, tiers, patch impact) are calculated by the site's own code, which is <a href="${REPO}">open source</a>.</p>
 <h2>How the content is kept up to date</h2><ul>
 <li>After every game patch, perk numbers are refreshed automatically. Changed perks are flagged, their texts are rewritten, and builds that use them are repaired or marked.</li>
