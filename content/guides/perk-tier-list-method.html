@@ -1,0 +1,66 @@
+<!-- {"title":"How to Judge a Perk: A Method for Reading Tier Lists and NightLight Stats","description":"Learn to read Dead by Daylight perk tier lists: pick rate vs win rate, sample size, synergy, patch changes and how NightLight community stats are used here.","summary":"A method for judging perks yourself, and an explanation of how the NightLight-based perk ranking on this site is calculated and where it can mislead.","role":"both","updated":"2026-12-08"} -->
+<p>Tier lists are popular because they are short. They are also easy to misuse, because a letter next to a perk hides how it was decided. A perk can be on top because it is strong, because good players like it, because it was recently buffed, or because only a few people have tried it. This guide gives you a method for reading any tier list, including the <a href="/perk-ranking/">perk ranking</a> on this site, and for forming your own opinion.</p>
+
+<h2>The four numbers that matter</h2>
+<h3>1. Pick rate</h3>
+<p>Pick rate (called usage on this site) is the share of matches in which a perk was equipped. It tells you what players <em>believe</em> is good, or what is easy to use. It does not tell you what wins. A popular perk can be average in results, and an unpopular perk can be great but hard to use.</p>
+<p>High pick rate has two common causes. The perk is strong, or the perk is simple and always does something. [[Decisive Strike]] and [[Dead Hard]] are the kind of perk many players take by habit, and a habit is not proof of power.</p>
+
+<h3>2. Win rate</h3>
+<p>For killers the measure is the kill rate: how many survivors die on average in matches with that perk. For survivors it is the escape rate. A perk's number only means something when compared with something else, which is why this site compares each perk with the average perk of its role instead of reading the raw percentage. A killer perk at 52 percent kill rate is above a role average of 51, not at a "52 out of 100" anything.</p>
+<p>Win rate also has limits. It measures the match, not the perk. A perk that rescues a survivor in the endgame can get credit for a win the team had already earned. An information perk can help a lot without ever showing up in the final number.</p>
+
+<h3>3. Sample size</h3>
+<p>A perk with 20 matches that wins 70 percent of the time is not a great perk. It is a coin that landed on heads a few times. The more matches there are, the closer the measured rate is to the true one. Any serious method has to say how many games are needed before a perk is trusted, and how much to doubt it below that.</p>
+
+<h3>4. Synergy and context</h3>
+<p>Perks are rarely used alone. [[Hex: Ruin]] next to other generator slowdown behaves differently than Hex: Ruin alone, and a survivor perk that protects an unhook may be useless in a team that never gets hooked. Context includes the killer, the map, the skill level of the players and whether the build is balanced. Our <a href="/guides/how-build-scores-work/">build score guide</a> shows how synergy is counted for full builds.</p>
+
+<h2>How NightLight data works</h2>
+<p>NightLight is a community tool that collects matches uploaded by players. Each import brings a few kinds of information. There is a period that says which dates the data covers, the total number of matches, and information for each killer and survivor, such as pick rate and kill or escape rate. For perks, each entry holds the role, the share of matches that used it, the rate at which those matches were won, and the number of matches behind the number. There is also a role average to compare against.</p>
+<p>This site stores that data and shows the period on every page that uses it, so you can see how fresh it is. It is not official data from the game's developers. It only includes players who upload, who may not represent everyone.</p>
+
+<h2>How the ranking turns it into tiers</h2>
+<p>The <a href="/perk-ranking/">perk ranking page</a> starts with the difference between a perk's rate and the average of its role. It then shrinks the difference according to the number of games: the difference is multiplied by games divided by (games plus 300). A perk with 3,000 games keeps about 90 percent of its difference. A perk with 100 games keeps a quarter of it. That is why a perk with few games cannot reach the top by luck. Perks under 100 games are not ranked at all.</p>
+<p>The resulting "strength" is placed in tiers:</p>
+<table>
+<thead><tr><th>Tier</th><th>Strength</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>S</td><td>+3 or more</td><td>Wins much more often than average</td></tr>
+<tr><td>A</td><td>+1.25 or more</td><td>Wins more often than average</td></tr>
+<tr><td>B</td><td>about average</td><td>No clear difference</td></tr>
+<tr><td>C</td><td>-1.25 or less</td><td>Wins less often than average</td></tr>
+<tr><td>D</td><td>-3 or less</td><td>Wins much less often than average</td></tr>
+</tbody>
+</table>
+<p>Most perks end up in B, and that is the correct result: most perks are close enough to average that the data cannot separate them. If you see a perk in B, read it as "no evidence of a difference", not as "mediocre".</p>
+
+<h2>Reading a tier correctly</h2>
+<h3>Selection bias</h3>
+<p>Players who choose a perk are not random. Experienced players pick certain perks more often, and experienced players win more. A perk can look strong because of who uses it. If a perk is rare, it is also more likely to be used by one type of player. Treat an S tier as a good reason to try a perk, not as proof it makes you stronger.</p>
+<h3>Mixed jobs</h3>
+<p>A perk that gives information or helps teammates rarely moves the winning percentage by itself. A tier list ranks the outcome, so utility perks look average even when they are doing their job. The right question for them is "does this solve a problem I have", which no statistic can answer for you.</p>
+<h3>Patch changes</h3>
+<p>A balance patch can change a perk completely. Data from before the change describes a different perk. When we show the period of the data, compare it with the date in the <a href="/patch/">patch notes</a>. If a perk was changed after the period began, its tier is a mix of two versions, and you should read it with extra caution. The perk text on this site is always for the current patch, so check the description in the <a href="/perks/">perk list</a> instead of relying on memory.</p>
+<h3>Movement between updates</h3>
+<p>A perk moving one tier between two updates is usually noise. A perk that moves two tiers, with thousands of games on each side, and that coincides with a patch, is a real signal.</p>
+
+<h2>A method you can reuse</h2>
+<ol>
+<li><strong>Read the description first.</strong> Know what the perk does, in numbers, on the current patch.</li>
+<li><strong>Check the games.</strong> Under a few hundred matches, treat the result as a hint.</li>
+<li><strong>Compare with the role average,</strong> not with 50 percent.</li>
+<li><strong>Ask who plays it.</strong> If the perk is difficult or niche, a high rate may reflect skill.</li>
+<li><strong>Look at the build around it.</strong> Does it combine well? Does the rest of the loadout leave a hole?</li>
+<li><strong>Check the date.</strong> Does the period cover a patch that changed the perk?</li>
+<li><strong>Test it yourself.</strong> Ten matches on your own will tell you whether it suits how you play.</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Copying the top perks blindly.</strong> The S tier does not account for your killer, role or skill.</li>
+<li><strong>Dismissing low-tier perks.</strong> A D tier perk may be a trap, or it may be used by beginners in difficult situations.</li>
+<li><strong>Trusting one number.</strong> Use pick rate, rate against average and number of games together.</li>
+<li><strong>Chasing small differences.</strong> Half a point of strength is not a reason to change a build you play well.</li>
+</ul>
+<p>When you are ready to apply this, browse the <a href="/builds/">builds</a> with their breakdowns, then see how your favourite perks look on the ranking. Guides such as <a href="/guides/gen-slowdown-perks-explained/">generator slowdown</a> and <a href="/guides/information-and-aura-perks/">information perks</a> explain what each category is trying to achieve, which is the other half of judging a perk.</p>

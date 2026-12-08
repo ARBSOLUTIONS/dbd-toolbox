@@ -216,6 +216,7 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;7
 const NAV = [
   ['/', 'Build generator'],
   ['/builds/', 'Builds'],
+  ['/guides/', 'Guides'],
   ['/perks/', 'Perks'],
   ['/patch/', `Patch ${esc(meta.patch)}`],
   ['/perk-ranking/', 'Perk ranking'],
@@ -252,7 +253,7 @@ function page({ url, title, description, body, jsonLd = [], crumbs = [], noindex
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
+${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE}">
 <meta property="og:title" content="${esc(title)}">
@@ -276,7 +277,8 @@ ${adSlot}
 <p class="cta"><a class="button" href="/">Open the interactive build generator →</a></p>
 </main>
 <footer>Perk texts written by ${SITE}; game data from the <a href="https://deadbydaylight.wiki.gg">Dead by Daylight Wiki</a>, patch ${esc(meta.patch)}, updated ${lastmod}.
-${SITE} is a free fan project, not affiliated with Behaviour Interactive. <a href="/about/">About &amp; licence</a></footer>
+${SITE} is a free fan project, not affiliated with Behaviour Interactive.
+<nav class="foot"><a href="/about/">About &amp; licence</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy policy</a> · <a href="/contact/">Contact</a></nav></footer>
 </body>
 </html>`;
 }
@@ -315,9 +317,54 @@ function buildCardHtml(b) {
 }
 
 // ---------- 3. Perk pages ----------
+// Community numbers per perk (place, tier, win rate, usage) and which
+// characters run it most, so every perk page carries its own data.
+const pctTxt = (v) => (v == null ? '–' : `${Number(v).toFixed(1)}%`);
+const perkRank = new Map();
+const perkRankTotal = { killer: 0, survivor: 0 };
+if (stats?.perks) {
+  for (const role of ['killer', 'survivor']) {
+    const r = rankPerks(data.perks, stats, { role });
+    perkRankTotal[role] = r.ranked.length;
+    for (const e of [...r.ranked, ...r.unranked]) perkRank.set(e.perk.id, { ...e, average: r.average, ranked: r.ranked.includes(e) });
+  }
+}
+/** Characters (killers or survivors) whose players run this perk most, from NightLight topPerks. */
+const perkUsers = (p) => {
+  const table = p.role === 'killer' ? stats?.killers : stats?.survivors;
+  const chars = p.role === 'killer' ? data.killers : data.survivors;
+  if (!table) return [];
+  return Object.entries(table)
+    .map(([id, c]) => ({ char: chars.find((x) => x.id === id), hit: (c.topPerks ?? []).find((t) => t.perk === p.id), matches: c.matches }))
+    .filter((x) => x.char && x.hit)
+    .sort((a, b) => b.hit.usage - a.hit.usage)
+    .slice(0, 6);
+};
+const tierWord = { S: 'one of the strongest', A: 'above average', B: 'about average', C: 'below average', D: 'one of the weakest' };
+function perkStatsHtml(p) {
+  const e = perkRank.get(p.id);
+  const users = perkUsers(p);
+  if (!e && !users.length) return '';
+  const label = p.role === 'killer' ? 'kill rate' : 'escape rate';
+  let out = `<h2>${esc(p.name)} in community matches</h2>`;
+  if (e?.ranked) {
+    out += `<p>In matches uploaded to <a href="https://nightlight.gg">NightLight</a> (${esc(periodLabel(stats))}), ${esc(p.name)} was used in ${pctTxt(e.usage)} of ${p.role} games (${e.count} games) with ${label === 'kill rate' ? 'a' : 'an'} ${label} of ${pctTxt(e.rate)}, against an average of ${esc(String(e.average))}% for ${p.role} perks. That puts it at place ${e.place} of ${perkRankTotal[p.role]} ranked ${p.role} perks: tier ${e.tier}, ${tierWord[e.tier] ?? 'average'} in this period. See the full <a href="/perk-ranking/">perk ranking</a>.</p>`;
+  } else if (e) {
+    out += `<p>${esc(p.name)} showed up in only ${e.count ?? 0} uploaded ${p.role} games in ${esc(periodLabel(stats))}, too few for a reliable ${label}; it is not ranked on the <a href="/perk-ranking/">perk ranking</a>. Rarely used perks are not always weak: they can be new, niche or only good on one ${p.role === 'killer' ? 'killer' : 'build'}.</p>`;
+  }
+  if (users.length) {
+    out += `<h3>Who runs ${esc(p.name)} most</h3><ul class="list">${users
+      .map((u) => `<li>${icon(u.char, 32)} <a href="/${p.role}s/${u.char.id}/">${esc(u.char.name)}</a> <span class="muted">${pctTxt(u.hit.usage)} of their games, ${label} ${pctTxt(u.hit.rate)}</span></li>`)
+      .join('')}</ul>`;
+  }
+  return out;
+}
+
 for (const p of data.perks) {
   const partners = suggestPerks([p], data.perks, curated, { limit: 8 });
-  const usedIn = allBuilds.filter((b) => b.resolved.perks.some((x) => x?.id === p.id)).slice(0, 8);
+  const hasPerk = (b) => b.resolved.perks.some((x) => x?.id === p.id);
+  const usedIn = [...curated.filter(hasPerk), ...generated.filter(hasPerk)].slice(0, 8);
+  const rankInfo = perkRank.get(p.id);
   const owner = p.character ? `${p.role === 'killer' ? '' : ''}${esc(p.character)}` : 'a general perk (any character)';
   const title = `${p.name} – ${roleLabel(p.role)} perk: best builds & combos | ${SITE}`;
   const description = short(`${p.name} (Dead by Daylight ${p.role} perk${p.character ? ` of ${p.character}` : ''}): ${perkPlain(p)}`);
@@ -330,11 +377,13 @@ ${perkHtml(p)}
 ${p.quote ? `<blockquote>${esc(p.quote)}</blockquote>` : ''}
 <h2>Best perks to combine with ${esc(p.name)}</h2>
 ${partners.length ? `<ul class="combos">${partners.map((x) => `<li>${icon(x.perk, 32)} ${perkLink(x.perk)} – ${esc(x.reasons.join(' '))}</li>`).join('')}</ul>` : '<p>No clear partners found.</p>'}
+${perkStatsHtml(p)}
 <h2>Builds with ${esc(p.name)}</h2>
 ${usedIn.length ? `<div class="grid">${usedIn.map(buildCardHtml).join('')}</div>` : `<p>No build uses ${esc(p.name)} yet. Try it in the <a href="/">build maker</a>.</p>`}
 <h2>Frequently asked</h2>
 <h3>Who has ${esc(p.name)}?</h3><p>${esc(p.name)} is ${p.character ? `the unique perk of ${owner}` : owner} in Dead by Daylight.</p>
-<h3>What playstyle is ${esc(p.name)} good for?</h3><p>${esc(p.name)} fits a ${esc(tags.toLowerCase() || 'flexible')} playstyle.</p>`;
+<h3>What playstyle is ${esc(p.name)} good for?</h3><p>${esc(p.name)} is tagged ${esc(tags.toLowerCase() || 'flexible')} on this site${partners.length ? `; it pairs best with ${partners.slice(0, 3).map((x) => perkLink(x.perk)).join(', ')}` : ''}.</p>
+${rankInfo?.ranked ? `<h3>Is ${esc(p.name)} good right now?</h3><p>In community stats for ${esc(periodLabel(stats))} it ranks tier ${rankInfo.tier} (place ${rankInfo.place} of ${perkRankTotal[p.role]}), with ${p.role === 'killer' ? 'a kill' : 'an escape'} rate of ${pctTxt(rankInfo.rate)}. Win rates also depend on who picks a perk, so treat this as a hint, not a verdict.</p>` : ''}`;
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -414,7 +463,24 @@ for (const role of ['killer', 'survivor']) {
   for (const c of list) {
     const own = (c.perks ?? []).map((id) => perkById.get(id)).filter(Boolean);
     const addons = role === 'killer' ? data.addons.filter((a) => a.killer === c.name) : [];
-    const builds = allBuilds.filter((b) => role === 'killer' && b.killer === c.name);
+    const ownIds = new Set(own.map((p) => p.id));
+    const builds =
+      role === 'killer'
+        ? allBuilds.filter((b) => b.killer === c.name)
+        : curated.filter((b) => b.role === 'survivor' && b.resolved.perks.some((x) => x && ownIds.has(x.id))).slice(0, 8);
+    const cs = (role === 'killer' ? stats?.killers : stats?.survivors)?.[c.id];
+    let statsHtml = '';
+    if (cs) {
+      const rateLabel = role === 'killer' ? 'kill rate' : 'escape rate';
+      const rate = role === 'killer' ? cs.killRate : cs.escapeRate;
+      const avg = role === 'killer' ? stats.average?.killRate : stats.survivorAverage?.escapeRate;
+      const diff = rate != null && avg != null ? rate - avg : null;
+      const verdict = diff == null ? '' : Math.abs(diff) < 1 ? 'right around the average' : diff > 0 ? `${diff.toFixed(1)} points above the average` : `${Math.abs(diff).toFixed(1)} points below the average`;
+      const tops = (cs.topPerks ?? []).map((t) => ({ ...t, perk: perkById.get(t.perk) })).filter((t) => t.perk).slice(0, 8);
+      statsHtml = `<h2>${esc(c.name)} in community matches</h2>
+<p>From ${cs.matches} matches uploaded to <a href="https://nightlight.gg">NightLight</a> (${esc(periodLabel(stats))})${cs.pickRate != null ? `, ${esc(c.name)} was picked in ${pctTxt(cs.pickRate)} of ${role} games` : ''}${rate != null ? ` with ${role === 'killer' ? 'a' : 'an'} ${rateLabel} of ${pctTxt(rate)}, ${verdict} (${pctTxt(avg)})` : ''}.${role === 'killer' && Array.isArray(cs.kills) && cs.kills.length === 5 ? ` Kills per match: 0 kills ${pctTxt(cs.kills[0])}, 1 kill ${pctTxt(cs.kills[1])}, 2 kills ${pctTxt(cs.kills[2])}, 3 kills ${pctTxt(cs.kills[3])}, 4 kills ${pctTxt(cs.kills[4])}.` : ''}${cs.since ? ` Numbers cover patch ${esc(cs.since)} and later.` : ''} These are community numbers, not official statistics.</p>
+${tops.length ? `<h3>Perks ${esc(c.name)} players run most</h3><ol class="list">${tops.map((t) => `<li>${icon(t.perk, 32)} ${perkLink(t.perk)} <span class="muted">${pctTxt(t.usage)} of games, ${rateLabel} ${pctTxt(t.rate)}</span></li>`).join('')}</ol>` : ''}`;
+    }
     const power = addons[0]?.power;
     const title = `${c.name} – ${role === 'killer' ? 'best builds, perks & add-ons' : 'perks & builds'} (DBD ${meta.patch}) | ${SITE}`;
     const description = short(
@@ -424,7 +490,8 @@ for (const role of ['killer', 'survivor']) {
     );
     const body = `<article class="hero">${icon(c, 96)}<div><h1>${esc(c.name)}${role === 'killer' ? ' builds &amp; perks' : ''}</h1><p class="muted">Dead by Daylight ${role}${power ? ` · Power: ${esc(power)}` : ''}</p></div></article>
 <h2>Unique perks</h2><ul class="combos">${own.map((p) => `<li>${icon(p, 32)} ${perkLink(p)} – ${esc(perkSummary(p))}</li>`).join('')}</ul>
-${builds.length ? `<h2>Builds for ${esc(c.name)}</h2><div class="grid">${builds.map(buildCardHtml).join('')}</div>` : ''}
+${statsHtml}
+${builds.length ? `<h2>${role === 'killer' ? `Builds for ${esc(c.name)}` : `Builds that use ${esc(c.name)}'s perks`}</h2><div class="grid">${builds.map(buildCardHtml).join('')}</div>` : ''}
 ${addons.length ? `<h2>${esc(power ?? 'Power')} add-ons (${addons.length})</h2><ul class="list addons">${addons.map((a) => `<li>${icon(a, 32)} <strong>${esc(a.name)}</strong> <span class="muted">${esc(a.rarity)}</span></li>`).join('')}</ul>` : ''}`;
     await write(
       `${folder}/${c.id}/index.html`,
@@ -488,13 +555,19 @@ ${scoreSection(b)}
 ${b.rating.pros.length || b.rating.cons.length ? `<h2>Rating details</h2><ul>${b.rating.pros.map((r) => `<li>✓ ${esc(r)}</li>`).join('')}${b.rating.cons.map((r) => `<li>✗ ${esc(r)}</li>`).join('')}</ul>` : ''}`;
   await write(
     `builds/${b.id}/index.html`,
-    page({ url: buildUrl(b), title, description, body, crumbs: [{ name: 'Builds', url: '/builds/' }, { name: b.name, url: buildUrl(b) }] }),
+    // Auto-generated builds change with every data refresh and share their
+    // text template; keep them usable but out of the index and the sitemap.
+    page({ url: buildUrl(b), title, description, body, noindex: b.type === 'auto', crumbs: [{ name: 'Builds', url: '/builds/' }, { name: b.name, url: buildUrl(b) }] }),
   );
 }
 {
+  const AUTO_SHOWN = 12;
   const section = (role, label) => {
-    const list = allBuilds.filter((b) => b.role === role).sort((a, b) => b.rating.score - a.rating.score);
-    return `<h2>${label} (${list.length})</h2><div class="grid">${list.map(buildCardHtml).join('')}</div>`;
+    const byScore = (a, b) => b.rating.score - a.rating.score;
+    const picked = allBuilds.filter((b) => b.role === role && b.type !== 'auto').sort(byScore);
+    const auto = allBuilds.filter((b) => b.role === role && b.type === 'auto').sort(byScore);
+    return `<h2>${label} (${picked.length})</h2><div class="grid">${picked.map(buildCardHtml).join('')}</div>
+${auto.length ? `<h3>Top generated ${role} builds</h3><p class="muted">The build generator makes ${auto.length} more ${role} builds from the current perk data; these are the ${Math.min(AUTO_SHOWN, auto.length)} highest rated. Make your own in the <a href="/">build generator</a>.</p><div class="grid">${auto.slice(0, AUTO_SHOWN).map(buildCardHtml).join('')}</div>` : ''}`;
   };
   await write(
     'builds/index.html',
@@ -502,7 +575,7 @@ ${b.rating.pros.length || b.rating.cons.length ? `<h2>Rating details</h2><ul>${b
       url: '/builds/',
       title: `Best Dead by Daylight builds (${meta.patch}) – meta & fun | ${SITE}`,
       description: `The best Dead by Daylight survivor and killer builds for patch ${meta.patch}: meta, fun and auto-generated combinations, each with explanation and synergy score.`,
-      body: `<h1>Dead by Daylight builds</h1><p>Hand-picked meta and fun builds plus builds generated from the current patch data. Updated automatically after every patch.</p>${section('survivor', 'Survivor builds')}${section('killer', 'Killer builds')}`,
+      body: `<h1>Dead by Daylight builds</h1><p>Hand-picked meta, beginner and fun builds, community picks from creators, and the most played builds from NightLight match uploads, each with an explanation of why the perks work together and a synergy score. Builds are checked after every patch: when a perk changes, affected builds are repaired or flagged. New to the game? Start with the <a href="/guides/beginner-killer-builds/">beginner killer guide</a> or the <a href="/guides/beginner-survivor-builds/">beginner survivor guide</a>; curious how scores work? Read <a href="/guides/how-build-scores-work/">how build scores work</a>.</p>${section('survivor', 'Survivor builds')}${section('killer', 'Killer builds')}`,
       crumbs: [{ name: 'Builds', url: '/builds/' }],
     }),
   );
@@ -674,7 +747,122 @@ ${stats?.perks ? `<h2>Top perks from community stats</h2><ul class="combos"><li>
   );
 }
 
-// ---------- 6. About, 404 ----------
+// ---------- 5b. Guides (hand-written articles in content/guides/*.html) ----------
+// Each file starts with <!-- {json metadata} --> followed by an HTML fragment.
+// [[Perk Name]] becomes a link to that perk's page.
+const perkByName = new Map(data.perks.map((p) => [p.name.toLowerCase(), p]));
+const guides = [];
+{
+  const dir = path.join(ROOT, 'content', 'guides');
+  let files = [];
+  try {
+    files = (await fs.readdir(dir)).filter((f) => f.endsWith('.html')).sort();
+  } catch {}
+  for (const f of files) {
+    const raw = await fs.readFile(path.join(dir, f), 'utf8');
+    const m = raw.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/);
+    if (!m) throw new Error(`content/guides/${f}: missing <!-- {metadata} --> header`);
+    const metaG = JSON.parse(m[1]);
+    const linked = new Set();
+    const html = raw.slice(m[0].length).replace(/\[\[([^\]]+)\]\]/g, (_, name) => {
+      const perk = perkByName.get(name.trim().toLowerCase());
+      if (!perk) {
+        console.warn(`content/guides/${f}: unknown perk [[${name}]]`);
+        return esc(name);
+      }
+      if (linked.has(perk.id)) return esc(perk.name);
+      linked.add(perk.id);
+      return perkLink(perk);
+    });
+    const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    guides.push({ slug: f.replace(/\.html$/, ''), ...metaG, html, words, perks: [...linked] });
+  }
+}
+const guideUrl = (g) => `/guides/${g.slug}/`;
+for (const g of guides) {
+  const related = guides.filter((x) => x !== g && (x.role === g.role || x.role === 'both' || g.role === 'both')).slice(0, 3);
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.description,
+    dateModified: g.updated,
+    datePublished: g.published ?? g.updated,
+    author: { '@type': 'Organization', name: SITE, url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: SITE, url: `${SITE_URL}/` },
+    mainEntityOfPage: `${SITE_URL}${guideUrl(g)}`,
+    about: { '@type': 'VideoGame', name: 'Dead by Daylight' },
+  };
+  await write(
+    `guides/${g.slug}/index.html`,
+    page({
+      url: guideUrl(g),
+      title: `${g.title} | ${SITE}`,
+      description: g.description,
+      jsonLd: [article],
+      crumbs: [{ name: 'Guides', url: '/guides/' }, { name: g.title, url: guideUrl(g) }],
+      body: `<article class="guide"><h1>${esc(g.title)}</h1>
+<p class="muted">Guide · ${g.role === 'both' ? 'killers &amp; survivors' : `${esc(g.role)}s`} · updated ${esc(g.updated)} · checked against patch ${esc(meta.patch)} · about ${Math.max(1, Math.round(g.words / 230))} min read</p>
+${g.html}</article>
+${related.length ? `<h2>More guides</h2><ul class="combos">${related.map((x) => `<li><a href="${guideUrl(x)}">${esc(x.title)}</a> – ${esc(x.summary ?? x.description)}</li>`).join('')}</ul>` : ''}`,
+    }),
+  );
+}
+if (guides.length) {
+  await write(
+    'guides/index.html',
+    page({
+      url: '/guides/',
+      title: `Dead by Daylight guides: perks, builds & strategy | ${SITE}`,
+      description: `Practical Dead by Daylight guides for killers and survivors: how to build a loadout, gen slowdown, anti-tunnel perks, information perks and how to read perk statistics.`,
+      crumbs: [{ name: 'Guides', url: '/guides/' }],
+      body: `<h1>Dead by Daylight guides</h1>
+<p>Written guides that explain the thinking behind good builds: what each perk category does, when a perk is worth a slot, and how to read the numbers on this site. Every guide is checked when a new patch lands, and each one links to the perk pages and builds it talks about.</p>
+<ul class="combos">${guides.map((g) => `<li><a href="${guideUrl(g)}"><strong>${esc(g.title)}</strong></a><br><span class="muted">${g.role === 'both' ? 'Killers &amp; survivors' : `${esc(g.role[0].toUpperCase() + g.role.slice(1))}s`} · updated ${esc(g.updated)}</span><br>${esc(g.summary ?? g.description)}</li>`).join('')}</ul>`,
+    }),
+  );
+}
+
+// ---------- 6. About, privacy, contact, 404 ----------
+const siteConfig = await readJson('seo.config.json', {});
+const contactEmail = process.env.CONTACT_EMAIL || siteConfig.contactEmail || null;
+const REPO = 'https://github.com/ARBSOLUTIONS/dbd-toolbox';
+await write(
+  'privacy/index.html',
+  page({
+    url: '/privacy/',
+    title: `Privacy policy | ${SITE}`,
+    description: `How ${SITE} handles your data: no accounts, cookieless analytics, Google AdSense advertising cookies with consent, and data stored only in your browser.`,
+    crumbs: [{ name: 'Privacy policy', url: '/privacy/' }],
+    body: `<h1>Privacy policy</h1>
+<p class="muted">Last updated ${esc(lastmod)}.</p>
+<p>${SITE} (${esc(SITE_URL.replace('https://', ''))}) is a free fan website about the game Dead by Daylight. This page explains which data is processed when you visit it.</p>
+<h2>No accounts, no personal profile</h2><p>You do not need an account. We do not ask for your name, e-mail address or any other personal details, and we do not sell data.</p>
+<h2>Data stored in your own browser</h2><p>Favourite perks, builds you make yourself and challenge progress are saved in your browser's local storage on your own device. They are never sent to us. You can delete them at any time by clearing this site's data in your browser.</p>
+<h2>Analytics</h2><p>Visitor counts come from Cloudflare Web Analytics. It does not use cookies, does not build a profile of you and does not track you across websites. The site is hosted on Cloudflare Pages; like any web server, Cloudflare processes your IP address to deliver pages and protect the site against abuse.</p>
+${ADSENSE_CLIENT ? `<h2>Advertising (Google AdSense)</h2>
+<p>The site shows ads from Google AdSense to cover its costs. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</p>
+<p>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent through a Google-certified consent message before personalised ads or advertising cookies are used. If you do not consent, Google may still show non-personalised ads, which use cookies only for things like frequency capping and fraud prevention.</p>
+<p>You can opt out of personalised advertising in Google's <a href="https://adssettings.google.com" rel="nofollow noopener">Ads Settings</a>, or opt out of third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info</a> or <a href="https://www.youronlinechoices.eu/" rel="nofollow noopener">youronlinechoices.eu</a>. Read <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses data from sites that use its services</a>.</p>` : '<h2>Advertising</h2><p>The site currently shows no ads and sets no advertising cookies.</p>'}
+<h2>External links and fonts</h2><p>Fonts are loaded from Google Fonts. Pages link to other sites such as the Dead by Daylight Wiki and NightLight; their own privacy policies apply once you follow a link.</p>
+<h2>Your rights</h2><p>Under the GDPR you may ask what data is processed about you and ask for it to be deleted. Because we keep no personal data ourselves, requests about ads are best handled through the Google links above. For anything else, see the <a href="/contact/">contact page</a>.</p>
+<h2>Changes</h2><p>If this policy changes, the date at the top of this page changes with it.</p>`,
+  }),
+);
+await write(
+  'contact/index.html',
+  page({
+    url: '/contact/',
+    title: `Contact | ${SITE}`,
+    description: `How to reach ${SITE}: report a wrong perk text or build, suggest a build, or send a rights or privacy request.`,
+    crumbs: [{ name: 'Contact', url: '/contact/' }],
+    body: `<h1>Contact</h1>
+<p>${SITE} is maintained by one independent developer. Corrections are the most useful thing you can send: perk texts and builds are reviewed after every patch, but a change can slip through.</p>
+<h2>Report a mistake or suggest a build</h2><p>Open an issue on <a href="${REPO}/issues">GitHub</a>. Please include the page address and, for a perk, what the in-game description says now. Build suggestions are welcome too: name the four perks, the killer or item, and why they work together.</p>
+${contactEmail ? `<h2>E-mail</h2><p>For rights-holder, privacy or advertising questions: <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>.</p>` : `<h2>Rights holders and privacy</h2><p>For removal requests or privacy questions, open an issue on <a href="${REPO}/issues">GitHub</a> marked "rights" or "privacy"; it is answered within a few days.</p>`}
+<p>Read more <a href="/about/">about the site</a> or the <a href="/privacy/">privacy policy</a>.</p>`,
+  }),
+);
 await write(
   'about/index.html',
   page({
@@ -682,13 +870,20 @@ await write(
     title: `About ${SITE} – sources, licence & privacy`,
     description: `${SITE} is a free Dead by Daylight fan tool. Sources, licence, privacy and disclaimer.`,
     body: `<h1>About ${SITE}</h1>
-<p>${SITE} helps you find strong and fun Dead by Daylight builds: hand-picked and auto-generated builds, perk combinations, a build maker with ratings, and a challenge generator with achievements.</p>
+<p>${SITE} helps Dead by Daylight players pick better loadouts. It combines hand-picked builds with an explanation for each one, original descriptions of all ${data.perks.length} perks, a perk tier list from community match data, patch analysis, written <a href="/guides/">guides</a>, and an interactive build maker that rates any combination you make.</p>
+<h2>Who makes it</h2><p>${SITE} is an independent fan project, maintained by one developer in the Netherlands since 2026. It is not a wiki mirror: perk texts, build explanations and guides are written for this site, and the numbers on top of them (synergy scores, tiers, patch impact) are calculated by the site's own code, which is <a href="${REPO}">open source</a>.</p>
+<h2>How the content is kept up to date</h2><ul>
+<li>After every game patch, perk numbers are refreshed automatically. Changed perks are flagged, their texts are rewritten, and builds that use them are repaired or marked.</li>
+<li>Community statistics from NightLight are imported weekly, so the <a href="/perk-ranking/">perk ranking</a>, killer pages and "most played" builds follow the current meta.</li>
+<li>The <a href="/patch/">patch page</a> explains what the latest update changed and which builds it affects.</li>
+<li>Hand-picked builds and guides are reviewed when a patch touches the perks they rely on.</li></ul>
+<p>Found a mistake? See the <a href="/contact/">contact page</a>.</p>
 <h2>Sources</h2><p>The perk descriptions on this site (summary, facts and tip) are written by ${SITE} itself. Names, numbers, rarities and icons of perks, items, add-ons and offerings come from the <a href="https://deadbydaylight.wiki.gg">Dead by Daylight Wiki</a> and the game; the wiki's own description texts (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>) are not republished here. When a patch changes a perk, its text is marked out of date and the page links to the wiki until we have rewritten it. Data is fetched politely (only allowed pages, low request rate) and updated automatically after each game patch.</p>
 <h2>Not affiliated</h2><p>${SITE} is an unofficial fan project and is not affiliated with, endorsed or sponsored by Behaviour Interactive Inc. Dead by Daylight, its characters, names and artwork are trademarks and property of Behaviour Interactive Inc. and their respective licensors. If you are a rights holder and want something removed, please <a href="https://github.com/ARBSOLUTIONS/dbd-toolbox/issues">open an issue on GitHub</a>.</p>
 <h2>Source code</h2><p>The project is open on <a href="https://github.com/ARBSOLUTIONS/dbd-toolbox">GitHub</a>. Suggestions for builds and perk tags are welcome.</p>
 <h2>Build ratings</h2><p>Hand-picked builds are based on general community knowledge. Synergy scores and generated builds are calculated by this site from the perk data and known combinations. They are a guide, not win-rate statistics.</p>
 <h2>Community statistics</h2><p>Pick rates, kill and escape rates and the "Most played" builds come from <a href="https://nightlight.gg">NightLight</a>, which collects them from matches that players upload. They are not official numbers and only cover players who use NightLight.</p>
-<h2>Privacy</h2><p>${ADSENSE_CLIENT ? 'No accounts. Visitor counts come from Cloudflare Web Analytics, which uses no cookies and does not track individual visitors. Pages show ads from Google AdSense; in the EU/UK you are asked for consent first, and Google may use cookies only as you allow (<a href="https://policies.google.com/technologies/ads">how Google uses data</a>).' : 'No accounts, no ads and no tracking cookies. Visitor counts come from Cloudflare Web Analytics, which uses no cookies and does not track individual visitors.'} Favourites, your own builds and challenge progress are stored only in your own browser (localStorage).</p>`,
+<h2>Privacy</h2><p>Full details are in the <a href="/privacy/">privacy policy</a>. In short: ${ADSENSE_CLIENT ? 'No accounts. Visitor counts come from Cloudflare Web Analytics, which uses no cookies and does not track individual visitors. Pages show ads from Google AdSense; in the EU/UK you are asked for consent first, and Google may use cookies only as you allow (<a href="https://policies.google.com/technologies/ads">how Google uses data</a>).' : 'No accounts, no ads and no tracking cookies. Visitor counts come from Cloudflare Web Analytics, which uses no cookies and does not track individual visitors.'} Favourites, your own builds and challenge progress are stored only in your own browser (localStorage).</p>`,
     crumbs: [{ name: 'About', url: '/about/' }],
   }),
 );
@@ -744,7 +939,30 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script
 <p><a href="/builds/">All builds</a> · <a href="/perks/">All perks</a> · <a href="/killers/">All killers</a> · <a href="/survivors/">All survivors</a> · <a href="/about/">About</a></p>
 <h2>Top builds for patch ${esc(meta.patch)}</h2><ul>${top.map((b) => `<li><a href="${buildUrl(b)}">${esc(b.name)}</a> – ${esc(b.killer ?? roleLabel(b.role))}: ${b.resolved.perks.filter(Boolean).map((p) => esc(p.name)).join(', ')}</li>`).join('')}</ul>
 <noscript><p>The interactive tools (build maker, combos, challenges) need JavaScript. All builds and perks are also available as plain pages via the links above.</p></noscript></div>`;
-  html = html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
+  // Lasting home content below the app (outside #root, so React keeps it):
+  // what the site is, guides, best builds, perk tiers and update status.
+  const topRanked = (role) => (stats?.perks ? rankPerks(data.perks, stats, { role }).ranked.slice(0, 5) : []);
+  const rankList = (role) => {
+    const r = topRanked(role);
+    return r.length ? `<h3>Top ${role} perks right now</h3><ol>${r.map((e) => `<li><a href="/perks/${e.perk.id}/">${esc(e.perk.name)}</a> – tier ${e.tier}, ${pctTxt(e.rate)} ${role === 'killer' ? 'kill' : 'escape'} rate in ${e.count} games</li>`).join('')}</ol>` : '';
+  };
+  const topBy = (role) => [...curated].filter((b) => b.role === role).sort((a, b) => b.rating.score - a.rating.score).slice(0, 5);
+  const buildList = (role) => `<h3>Best ${role} builds</h3><ol>${topBy(role).map((b) => `<li><a href="${buildUrl(b)}">${esc(b.name)}</a> (${b.rating.score}/100) – ${b.resolved.perks.filter(Boolean).map((p) => esc(p.name)).join(', ')}</li>`).join('')}</ol>`;
+  const homeInfo = `<section class="home-info">
+<style>.home-info{max-width:1000px;margin:40px auto 24px;padding:0 16px;color:#d8d6d3;font:16px/1.6 Geist,system-ui,sans-serif}.home-info h2{font-size:1.35rem;margin:32px 0 8px;color:#f1efec}.home-info h3{font-size:1.05rem;margin:18px 0 6px}.home-info a{color:#e7787c}.home-info .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}.home-info ol,.home-info ul{padding-left:20px}.home-info li{margin:4px 0}.home-info .muted{color:#9a98a3;font-size:.9em}.home-info footer{margin-top:32px;border-top:1px solid #2f2f3a;padding-top:12px;color:#9a98a3;font-size:.85em}</style>
+<h2>What is ${SITE}?</h2>
+<p>${SITE} is a free toolbox for Dead by Daylight players. Pick a killer or survivor, choose a playstyle and the build generator suggests a full loadout of perks, add-ons and an offering, with a synergy score that explains what the build does well and what it lacks. You can also start from a perk you like and see which perks combine with it, or roll a random challenge build with achievements to unlock.</p>
+<p>Behind the tool are ${curated.length} hand-picked builds with an explanation for each, original descriptions of all ${data.perks.length} perks, pages for ${data.killers.length} killers and ${data.survivors.length} survivors, and community statistics from ${stats?.games ? `${stats.games.toLocaleString('en-US')} uploaded killer matches` : 'NightLight match uploads'}. Everything is updated after each patch; the site currently follows patch ${esc(meta.patch)}.</p>
+${guides.length ? `<h2>Guides</h2><ul>${guides.map((g) => `<li><a href="${guideUrl(g)}">${esc(g.title)}</a> – ${esc(g.summary ?? g.description)}</li>`).join('')}</ul>` : ''}
+<h2>Builds and perks for patch ${esc(meta.patch)}</h2>
+<div class="cols"><div>${buildList('killer')}</div><div>${buildList('survivor')}</div></div>
+${stats?.perks ? `<div class="cols"><div>${rankList('killer')}</div><div>${rankList('survivor')}</div></div><p class="muted">Perk tiers come from NightLight community uploads (${esc(periodLabel(stats))}); see the full <a href="/perk-ranking/">perk ranking</a>.</p>` : ''}
+<h2>Browse</h2>
+<p><a href="/builds/">All builds</a> · <a href="/perks/">All perks</a> · <a href="/perk-ranking/">Perk ranking</a> · <a href="/killers/">Killers</a> · <a href="/survivors/">Survivors</a> · <a href="/offerings/">Offerings</a> · <a href="/patch/">Patch ${esc(meta.patch)} changes</a> · <a href="/guides/">Guides</a></p>
+<footer>Data last updated ${esc(sitemapLastmod)}. Perk texts and guides written by ${SITE}; game data from the <a href="https://deadbydaylight.wiki.gg">Dead by Daylight Wiki</a>. ${SITE} is a free fan project, not affiliated with Behaviour Interactive. <a href="/about/">About</a> · <a href="/privacy/">Privacy policy</a> · <a href="/contact/">Contact</a></footer>
+</section>`;
+  html = html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>
+${homeInfo}`);
   await fs.writeFile(file, html);
   urls.unshift('/');
 }
@@ -795,8 +1013,12 @@ await write(
 - [All killers](${SITE_URL}/killers/): ${data.killers.length} killers with perks, add-ons and builds
 - [All survivors](${SITE_URL}/survivors/): ${data.survivors.length} survivors with their perks
 - [Offerings tier list](${SITE_URL}/offerings/): every offering rated 1-5 stars for how much it helps you win
+- [Guides](${SITE_URL}/guides/): written guides on perks, builds and strategy
 - [About, sources & licence](${SITE_URL}/about/)
-
+${guides.length ? `
+## Guides
+${guides.map((g) => `- [${g.title}](${SITE_URL}${guideUrl(g)}): ${g.summary ?? g.description}`).join('\n')}
+` : ''}
 ## Top builds
 ${[...curated].sort((a, b) => b.rating.score - a.rating.score).slice(0, 10).map((b) => `- [${b.name}](${SITE_URL}${buildUrl(b)}): ${b.killer ?? roleLabel(b.role)} – ${b.resolved.perks.filter(Boolean).map((p) => p.name).join(', ')}`).join('\n')}
 `,
