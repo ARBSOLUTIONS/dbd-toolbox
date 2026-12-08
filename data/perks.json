@@ -655,7 +655,7 @@
     "name": "Dark Sense",
     "role": "survivor",
     "character": null,
-    "description": "Unlocks potential in your Aura-reading ability.\nDark Sense starts with and gains 1 Token whenever a Generator is completed. Dark Sense can hold up to 5 Tokens at once.\n• When the Killer gets within 24 metres of you, Dark Sense consumes 1 Token and activates for 13/14/15 seconds:\n• You see the Killer's aura.\n• You see auras of other Survivors.\n• You see the auras of Pallets and Windows within 32 metres.\nDark Sense deactivates after use.",
+    "description": "Unlocks potential in your Aura-reading ability.\nDark Sense starts with and gains 1 Token whenever a Generator is completed. Dark Sense can hold up to 5 Tokens at once.\n• When the Killer comes within 20 metres of you, Dark Sense consumes 1 Token and activates for 13/14/15 seconds:\n• You see the Killer's aura.\n• You see auras of other Survivors.\n• You see the auras of Pallets and Windows within 32 metres.\nDark Sense deactivates after use.",
     "quote": "\"Take it from an old-timer: Slow down, don't rush and try not to worry so much! The best way to beat him is to know how he thinks. \" — Murf, The Lost Tapes",
     "icon": {
       "local": "/icons/perks/IconPerks_darkSense.png",
@@ -2473,7 +2473,8 @@
       "local": "/icons/perks/IconPerks_batteriesIncluded.png",
       "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_batteriesIncluded.png/96px-IconPerks_batteriesIncluded.png"
     },
-    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Batteries_Included"
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Batteries_Included",
+    "identicalTo": "Gaining Steam"
   },
   {
     "id": "beast-of-prey",
@@ -2918,7 +2919,8 @@
       "local": "/icons/perks/IconPerks_friendsTilTheEnd.png",
       "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_friendsTilTheEnd.png/96px-IconPerks_friendsTilTheEnd.png"
     },
-    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Friends_%27til_the_End"
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Friends_%27til_the_End",
+    "identicalTo": "One-Track Mind"
   },
   {
     "id": "funny-business",
@@ -2945,6 +2947,20 @@
       "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_furtiveChase.png/96px-IconPerks_furtiveChase.png"
     },
     "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Furtive_Chase"
+  },
+  {
+    "id": "gaining-steam",
+    "name": "Gaining Steam",
+    "role": "killer",
+    "character": null,
+    "description": "While within 16 metres of a completed Generator, you benefit from the following effect:\n• Grants a +5% Haste Status Effect.\n• This effect lingers for 1/3/5 second(s).",
+    "quote": "\"I need a pick-me-up. \" — The Lost Tapes: Branson",
+    "icon": {
+      "local": "/icons/perks/IconPerks_GainingSteam.png",
+      "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_GainingSteam.png/96px-IconPerks_GainingSteam.png"
+    },
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Gaining_Steam",
+    "identicalTo": "Batteries Included"
   },
   {
     "id": "game-afoot",
@@ -3062,6 +3078,20 @@
       "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_hexDevourHope.png/96px-IconPerks_hexDevourHope.png"
     },
     "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Hex:_Devour_Hope"
+  },
+  {
+    "id": "hex-eye-for-an-eye",
+    "name": "Hex: Eye for an Eye",
+    "role": "killer",
+    "character": null,
+    "description": "Anytime you are stunned or blinded by any Survivor a total of 4/3/2 times, and if there is not yet a Hex Totem already associated with Hex: Eye for an Eye and there is at least one Dull Totem remaining in the Trial Grounds, Hex: Eye for an Eye activates on a random Totem:\n• Blinds all Survivors who stun or blind you for 1.5 seconds.\n• This does not affect carried Survivors.\nThe Hex Effects persist until the Hex Totem is either blessed or cleansed by a Survivor, disabling it for the remainder of the Trial.",
+    "quote": "\"When in doubt, hit ‘em with the highbeams! \" — The Lost Tapes: Cameron",
+    "icon": {
+      "local": "/icons/perks/IconPerks_HExEyeForAnEye.png",
+      "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_HExEyeForAnEye.png/96px-IconPerks_HExEyeForAnEye.png"
+    },
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Hex:_Eye_for_an_Eye",
+    "identicalTo": "Hex: Two Can Play"
   },
   {
     "id": "hex-face-the-darkness",
@@ -3265,13 +3295,14 @@
     "name": "Hex: Two Can Play",
     "role": "killer",
     "character": "The Good Guy",
-    "description": "Anytime you are stunned or blinded by any Survivor a total of 4/3/2 times, and if there is not yet a Hex Totem already associated with Hex: Two Can Play and there is at least one Dull Totem remaining in the Trial Grounds, Hex: Two Can Play activates on a random Totem:\n• Blinds all Survivors who stun or blind you for 1.5 seconds.\n• This does not affect carried Survivors.\nThe Hex Effects persist until the Hex Totem is either blessed or cleansed by a Survivor, disabling it for the remainder of the Trial.",
+    "description": "Anytime you are stunned or blinded by any Survivor a total of 4/3/2 times, and if there is not yet a Hex Totem already associated with Hex: Eye for an Eye and there is at least one Dull Totem remaining in the Trial Grounds, Hex: Eye for an Eye activates on a random Totem:\n• Blinds all Survivors who stun or blind you for 1.5 seconds.\n• This does not affect carried Survivors.\nThe Hex Effects persist until the Hex Totem is either blessed or cleansed by a Survivor, disabling it for the remainder of the Trial.",
     "quote": "\"From now on, no more Mr Good Guy. \" — Chucky",
     "icon": {
       "local": "/icons/perks/IconPerks_hexTwoCanPlay.png",
       "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_hexTwoCanPlay.png/96px-IconPerks_hexTwoCanPlay.png"
     },
-    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Hex:_Two_Can_Play"
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Hex:_Two_Can_Play",
+    "identicalTo": "Hex: Eye for an Eye"
   },
   {
     "id": "hex-under-your-thumb",
@@ -3703,6 +3734,20 @@
       "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_nowhereToHide.png/96px-IconPerks_nowhereToHide.png"
     },
     "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/Nowhere_to_Hide"
+  },
+  {
+    "id": "one-track-mind",
+    "name": "One-Track Mind",
+    "role": "killer",
+    "character": null,
+    "description": "When you hook any Survivors that is not the Obsession, the following effects apply to the Obsession:\n• Their Aura is revealed for 6/8/10 seconds.\n• They suffer from the Exposed Status Effect for 20 seconds.\nWhen you hook the Obsession, the following effects apply to a random Survivor:\n• Causes the Survivor to scream and reveal their location to the Killer.\n• They become the new Obsession.\nYou can only be obsessed with one Survivor at a time.",
+    "quote": "\"Go mess with somebody else! \" — The Lost Tapes: Ty",
+    "icon": {
+      "local": "/icons/perks/IconPerks_OneTrackMind.png",
+      "remote": "https://deadbydaylight.wiki.gg/images/thumb/IconPerks_OneTrackMind.png/96px-IconPerks_OneTrackMind.png"
+    },
+    "wikiUrl": "https://deadbydaylight.wiki.gg/wiki/One-Track_Mind",
+    "identicalTo": "Friends 'til the End"
   },
   {
     "id": "oppression",

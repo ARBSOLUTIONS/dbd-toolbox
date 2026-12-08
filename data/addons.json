@@ -558,7 +558,7 @@
     "id": "wacky-jacks",
     "name": "Wacky Jacks",
     "rarity": "very-rare",
-    "description": "• Reduces maximum possible Deadliness points by -1 point to 5 points.",
+    "description": "• Reduces maximum possible Deadliness points by -1 point to 4 points.",
     "quote": "\"110% of your recommended daily intake of sugar. \"",
     "icon": {
       "local": "/icons/addons/T_UI_iconAddon_WackyJacks.png",
@@ -573,7 +573,7 @@
     "id": "duct-tape",
     "name": "Duct Tape",
     "rarity": "iridescent",
-    "description": "• Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cool-down by -4 seconds.",
+    "description": "• Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cool-down by -3 seconds.",
     "quote": "\"Made for restraining victims but could probably be used to keep things in place. \"",
     "icon": {
       "local": "/icons/addons/T_UI_iconAddon_DuctTape.png",

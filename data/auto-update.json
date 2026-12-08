@@ -1,9 +1,9 @@
 {
-  "lastCheck": "2026-12-08T16:39:07.083Z",
+  "lastCheck": "2026-12-08T23:08:43.969Z",
   "lastResult": {
-    "action": "none",
-    "why": "still on patch 10.3.1",
-    "livePatch": "10.3.1"
+    "action": "refresh",
+    "why": "new patch 10.3.2 (had 10.3.1)",
+    "livePatch": "10.3.2"
   },
   "announcements": [
     {
@@ -12,5 +12,5 @@
       "date": "2026-11-24"
     }
   ],
-  "followUpAt": null
+  "followUpAt": "2026-12-09T23:08:53.001Z"
 }
