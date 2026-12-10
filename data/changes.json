@@ -1,17 +1,12 @@
 {
-  "fromPatch": "10.3.1",
+  "fromPatch": "10.3.2",
   "toPatch": "10.3.2",
-  "date": "2026-12-08T23:08:52.978Z",
+  "date": "2026-12-10T06:49:54.720Z",
   "perks": {
-    "added": [
-      "Gaining Steam (killer)",
-      "Hex: Eye for an Eye (killer)",
-      "One-Track Mind (killer)"
-    ],
+    "added": [],
     "removed": [],
     "changed": [
-      "Dark Sense (survivor)",
-      "Hex: Two Can Play (killer)"
+      "Buckle Up (survivor)"
     ]
   },
   "killers": {
@@ -27,69 +22,31 @@
   "items": {
     "added": [],
     "removed": [],
-    "changed": [
-      "Winter Party Starter"
-    ]
+    "changed": []
   },
   "addons": {
     "added": [],
     "removed": [],
-    "changed": [
-      "Wacky Jacks (The Terrifier)",
-      "Duct Tape (The Terrifier)"
-    ]
+    "changed": []
   },
   "offerings": {
     "added": [],
     "removed": [],
     "changed": []
   },
-  "total": 8,
+  "total": 1,
   "details": {
     "perks": [
       {
-        "id": "dark-sense",
+        "id": "buckle-up",
         "role": "survivor",
-        "name": "Dark Sense",
-        "before": "Unlocks potential in your Aura-reading ability.\nDark Sense starts with and gains 1 Token whenever a Generator is completed. Dark Sense can hold up to 5 Tokens at once.\n• When the Killer gets within 24 metres of you, Dark Sense consumes 1 Token and activates for 13/14/15 seconds:\n• You see the Killer's aura.\n• You see auras of other Survivors.\n• You see the auras of Pallets and Windows within 32 metres.\nDark Sense deactivates after use.",
-        "after": "Unlocks potential in your Aura-reading ability.\nDark Sense starts with and gains 1 Token whenever a Generator is completed. Dark Sense can hold up to 5 Tokens at once.\n• When the Killer comes within 20 metres of you, Dark Sense consumes 1 Token and activates for 13/14/15 seconds:\n• You see the Killer's aura.\n• You see auras of other Survivors.\n• You see the auras of Pallets and Windows within 32 metres.\nDark Sense deactivates after use."
-      },
-      {
-        "id": "hex-two-can-play",
-        "role": "killer",
-        "name": "Hex: Two Can Play",
-        "before": "Anytime you are stunned or blinded by any Survivor a total of 4/3/2 times, and if there is not yet a Hex Totem already associated with Hex: Two Can Play and there is at least one Dull Totem remaining in the Trial Grounds, Hex: Two Can Play activates on a random Totem:\n• Blinds all Survivors who stun or blind you for 1.5 seconds.\n• This does not affect carried Survivors.\nThe Hex Effects persist until the Hex Totem is either blessed or cleansed by a Survivor, disabling it for the remainder of the Trial.",
-        "after": "Anytime you are stunned or blinded by any Survivor a total of 4/3/2 times, and if there is not yet a Hex Totem already associated with Hex: Eye for an Eye and there is at least one Dull Totem remaining in the Trial Grounds, Hex: Eye for an Eye activates on a random Totem:\n• Blinds all Survivors who stun or blind you for 1.5 seconds.\n• This does not affect carried Survivors.\nThe Hex Effects persist until the Hex Totem is either blessed or cleansed by a Survivor, disabling it for the remainder of the Trial."
+        "name": "Buckle Up",
+        "before": "Whenever you are healing a dying Survivor, Buckle Up activates:\nDuring the Healing action, you and the dying Survivor benefit from the following primary effect:\n• The Aura of the Killer is revealed to you both.\nAfter completing the Healing action, the other Survivor benefits from the following secondary effects for 3/4/5 seconds:\n• Suppresses the creation of their Scratch Marks.\n• Grants them a +50% Haste Status Effect.\nBuckle Up does not cause the Exhausted Status Effect.",
+        "after": "Whenever you are healing a dying Survivor, Buckle Up activates:\nDuring the Healing action, you and the dying Survivor benefit from the following primary effect:\n• The Aura of the Killer is revealed to you both.\nAfter completing the Healing action, the other Survivor benefits from the following secondary effects for 3/4/5 seconds:\n• Suppresses the creation of their Scratch Marks.\n• Grants them a +50% Haste Status Effect.\nThe aforementioned secondary effects also apply when you recover from the Dying State by yourself.\nBuckle Up does not cause the Exhausted Status Effect."
       }
     ],
-    "addons": [
-      {
-        "id": "wacky-jacks",
-        "name": "Wacky Jacks",
-        "owner": "The Terrifier",
-        "before": "• Reduces maximum possible Deadliness points by -1 point to 5 points.",
-        "after": "• Reduces maximum possible Deadliness points by -1 point to 4 points."
-      },
-      {
-        "id": "duct-tape",
-        "name": "Duct Tape",
-        "owner": "The Terrifier",
-        "before": "• Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cool-down by -4 seconds.",
-        "after": "• Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cool-down by -3 seconds."
-      }
-    ],
-    "items": [
-      {
-        "id": "winter-party-starter",
-        "name": "Winter Party Starter",
-        "before": "THIS ITEM CAN NO LONGER BE OBTAINED FROM THE BLOODWEB\nA small, highly-explosive dinner table decoration.\nCan be used as a distraction, as a blinding device or to celebrate.\n• Press the Use Item button to detonate the Firecracker.\n• Detonates into loud bangs and intense light flashes, temporarily blinding and deafening nearby Players.\nThe Winter Party Starter is consumed on use.\nThe Winter Party Starter is only available during Winter Events.",
-        "after": "A small, highly-explosive dinner table decoration.\nCan be used as a distraction, as a blinding device or to celebrate.\n• Press the Use Item button to detonate the Firecracker.\n• Detonates into loud bangs and intense light flashes, temporarily blinding and deafening nearby Players.\nThe Winter Party Starter is consumed on use.\nThe Winter Party Starter is only available during Winter Events."
-      }
-    ]
+    "addons": [],
+    "items": []
   },
-  "newPerkIds": [
-    "gaining-steam",
-    "hex-eye-for-an-eye",
-    "one-track-mind"
-  ]
+  "newPerkIds": []
 }

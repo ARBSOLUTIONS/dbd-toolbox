@@ -1,5 +1,57 @@
 [
   {
+    "fromPatch": "10.3.2",
+    "toPatch": "10.3.2",
+    "date": "2026-12-10T06:49:54.720Z",
+    "perks": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "Buckle Up (survivor)"
+      ]
+    },
+    "killers": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "survivors": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "items": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "addons": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "offerings": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "total": 1,
+    "details": {
+      "perks": [
+        {
+          "id": "buckle-up",
+          "role": "survivor",
+          "name": "Buckle Up",
+          "before": "Whenever you are healing a dying Survivor, Buckle Up activates:\nDuring the Healing action, you and the dying Survivor benefit from the following primary effect:\n• The Aura of the Killer is revealed to you both.\nAfter completing the Healing action, the other Survivor benefits from the following secondary effects for 3/4/5 seconds:\n• Suppresses the creation of their Scratch Marks.\n• Grants them a +50% Haste Status Effect.\nBuckle Up does not cause the Exhausted Status Effect.",
+          "after": "Whenever you are healing a dying Survivor, Buckle Up activates:\nDuring the Healing action, you and the dying Survivor benefit from the following primary effect:\n• The Aura of the Killer is revealed to you both.\nAfter completing the Healing action, the other Survivor benefits from the following secondary effects for 3/4/5 seconds:\n• Suppresses the creation of their Scratch Marks.\n• Grants them a +50% Haste Status Effect.\nThe aforementioned secondary effects also apply when you recover from the Dying State by yourself.\nBuckle Up does not cause the Exhausted Status Effect."
+        }
+      ],
+      "addons": [],
+      "items": []
+    },
+    "newPerkIds": []
+  },
+  {
     "fromPatch": "10.3.1",
     "toPatch": "10.3.2",
     "date": "2026-12-08T23:08:52.978Z",
