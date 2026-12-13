@@ -1,6 +1,48 @@
 [
   {
     "fromPatch": "10.3.2",
+    "toPatch": "10.3.2a",
+    "date": "2026-12-13T13:21:22.746Z",
+    "perks": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "killers": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "survivors": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "items": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "addons": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "offerings": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "total": 0,
+    "details": {
+      "perks": [],
+      "addons": [],
+      "items": []
+    },
+    "newPerkIds": []
+  },
+  {
+    "fromPatch": "10.3.2",
     "toPatch": "10.3.2",
     "date": "2026-12-10T06:49:54.720Z",
     "perks": {
