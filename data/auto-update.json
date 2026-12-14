@@ -1,8 +1,8 @@
 {
-  "lastCheck": "2026-12-13T13:21:14.505Z",
+  "lastCheck": "2026-12-14T05:00:31.084Z",
   "lastResult": {
-    "action": "refresh",
-    "why": "new patch 10.3.2a (had 10.3.2)",
+    "action": "none",
+    "why": "still on patch 10.3.2a",
     "livePatch": "10.3.2a"
   },
   "announcements": [
