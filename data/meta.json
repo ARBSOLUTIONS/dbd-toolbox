@@ -1,14 +1,8 @@
 {
-  "fetchedAt": "2026-12-14T22:29:06.249Z",
-  "durationSeconds": 7,
-  "patch": "10.3.2a",
-  "announcements": [
-    {
-      "name": "Terrifier",
-      "kind": "chapter",
-      "date": "2026-11-24"
-    }
-  ],
+  "fetchedAt": "2026-12-17T22:30:06.041Z",
+  "durationSeconds": 8,
+  "patch": "10.3.2b",
+  "announcements": [],
   "counts": {
     "perks": 339,
     "killers": 45,
