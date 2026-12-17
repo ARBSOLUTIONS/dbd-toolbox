@@ -1,16 +1,10 @@
 {
-  "lastCheck": "2026-12-16T08:01:30.740Z",
+  "lastCheck": "2026-12-17T00:55:02.517Z",
   "lastResult": {
     "action": "none",
     "why": "still on patch 10.3.2a",
     "livePatch": "10.3.2a"
   },
-  "announcements": [
-    {
-      "name": "Terrifier",
-      "kind": "chapter",
-      "date": "2026-11-24"
-    }
-  ],
+  "announcements": [],
   "followUpAt": null
 }
