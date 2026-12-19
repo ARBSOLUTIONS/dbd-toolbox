@@ -1,10 +1,9 @@
 {
   "lastCheck": "2026-12-18T11:18:48.452Z",
   "lastResult": {
-    "action": "none",
-    "why": "still on patch 10.3.2b",
-    "livePatch": "10.3.2b"
+    "action": "refresh",
+    "why": "follow-up 24h after an update"
   },
   "announcements": [],
-  "followUpAt": "2026-12-18T22:30:06.061Z"
+  "followUpAt": null
 }
